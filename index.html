@@ -1,18 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Will you be my Valentine?</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b1022">
+  <title>Will you be my Valentine?</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="container">
-        <h1 class="question">Will you be my Valentine?</h1>
-        <div class="gif"></div>
-        <button class="no-button">No</button>
-        <button class="yes-button">Yes</button>
+<body class="question-page">
+  <main class="container">
+    <p class="eyebrow" aria-hidden="true">♡</p>
+    <h1 class="question">Will you be my Valentine?</h1>
+
+    <button class="heart-scene" type="button" aria-label="Tap the heart">
+      <span class="heart-aura"></span>
+      <span class="heart" aria-hidden="true">♥</span>
+      <span class="heart-spark spark-one" aria-hidden="true">✦</span>
+      <span class="heart-spark spark-two" aria-hidden="true">✧</span>
+      <span class="heart-spark spark-three" aria-hidden="true">·</span>
+    </button>
+
+    <div class="answers" hidden>
+      <button class="answer-button no-button" type="button">No</button>
+      <button class="answer-button yes-button" type="button">Yes</button>
     </div>
-    <script src="script.js"></script>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
