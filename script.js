@@ -1,13 +1,42 @@
-const noButton = document.querySelector('.no-button');
-const yesButton = document.querySelector('.yes-button');
-const gifContainer = document.querySelector('.gif');
+(() => {
+  const VALENTINE_DATE = "2027-02-14";
+  const lagosDate = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Lagos",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
 
-noButton.addEventListener('click', () => {
-    gifContainer.style.backgroundImage = "url('https://media.giphy.com/media/d3mlE7uhX8Kwoe3G4/giphy.gif')";
-    noButton.style.display = 'none';
-    yesButton.style.display = 'block';
-});
+  const unlocked = lagosDate === VALENTINE_DATE;
+  const heart = document.querySelector(".heart-scene");
+  const answers = document.querySelector(".answers");
 
-yesButton.addEventListener('click', () => {
-    window.location.href = 'yes.html';
-});
+  // The question and heart are the entire experience until Valentine's Day.
+  if (answers && unlocked) answers.hidden = false;
+
+  if (heart) {
+    heart.addEventListener("click", () => {
+      heart.classList.remove("is-loved");
+      // Restart the animation on every tap.
+      void heart.offsetWidth;
+      heart.classList.add("is-loved");
+
+      for (let i = 0; i < 7; i += 1) {
+        const petal = document.createElement("span");
+        petal.className = "floating-heart";
+        petal.textContent = i % 2 ? "♡" : "♥";
+        petal.style.setProperty("--angle", `${(360 / 7) * i}deg`);
+        heart.appendChild(petal);
+        window.setTimeout(() => petal.remove(), 1150);
+      }
+    });
+  }
+
+  document.querySelector(".yes-button")?.addEventListener("click", () => {
+    if (unlocked) window.location.href = "yes.html";
+  });
+
+  document.querySelector(".no-button")?.addEventListener("click", () => {
+    if (unlocked) window.location.href = "no.html";
+  });
+})();
