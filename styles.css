@@ -1,63 +1,199 @@
+:root {
+  color-scheme: dark;
+  --rose: #ff6f9f;
+  --pink: #ffb0ca;
+  --wine: #2b1022;
+}
+
+* { box-sizing: border-box; }
+
 body {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	height: 100vh;
-	font-family: behind the painter, sans-serif;
-	background-image: url('background.gif');
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: cover;
-	margin: 0;
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  color: #fff7fa;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(133, 35, 82, .45), transparent 38%),
+    radial-gradient(ellipse at 15% 85%, rgba(93, 30, 65, .45), transparent 35%),
+    linear-gradient(145deg, #160b17, #351326 55%, #1c0b1b);
+}
+
+body::before, body::after {
+  content: "✦     ·       ♡        ·      ✧";
+  position: fixed;
+  inset: 8% -10%;
+  color: rgba(255, 210, 226, .22);
+  font-size: clamp(18px, 3vw, 30px);
+  letter-spacing: 2.5rem;
+  white-space: pre;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+body::after {
+  inset: auto -10% 12%;
+  transform: rotate(180deg);
+  animation-duration: 24s;
 }
 
 .container {
-	text-align: center;
-	max-width: 600px;
+  width: min(100%, 720px);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--pink);
+  font-size: 2rem;
+  opacity: .9;
 }
 
 .question {
-	color: whitesmoke;
-	font-size: 4rem;
-	margin-bottom: 1rem;
-	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 0 auto 24px;
+  max-width: 680px;
+  color: #fff5f8;
+  font-size: clamp(2.35rem, 7vw, 5rem);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  text-shadow: 0 8px 40px rgba(255, 91, 145, .25);
 }
 
-.gif {
-	width: 100%;
-	height: auto;
-	background-repeat: no-repeat;
-	background-size: contain;
-	background-position: center;
-	margin-bottom: 1rem;
+.heart-scene {
+  position: relative;
+  width: min(58vw, 280px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rose);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
 }
 
-button {
-	font-size: 1.2rem;
-	padding: 0.5rem 1rem;
-	cursor: pointer;
-	border: none;
-	border-radius: 0.25rem;
-	margin: 1rem 0;
+.heart-aura {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 92, 148, .26), rgba(255, 92, 148, 0) 70%);
+  filter: blur(9px);
+  animation: breathe 2.4s ease-in-out infinite;
 }
 
-.no-button {
-	background-color: red;
-	color: #fff;
+.heart {
+  position: relative;
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: clamp(112px, 27vw, 190px);
+  line-height: 1;
+  color: var(--rose);
+  text-shadow: 0 0 18px rgba(255, 95, 151, .55), 0 0 55px rgba(255, 62, 129, .35);
+  transform-origin: center;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  transition: color .25s ease, filter .25s ease;
 }
 
+.heart-scene:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 8px;
+}
+
+.heart-scene.is-loved .heart {
+  color: #ffd0df;
+  filter: drop-shadow(0 0 24px rgba(255, 165, 195, .9));
+  animation: loved 1.05s ease-in-out;
+}
+
+.heart-spark {
+  position: absolute;
+  color: #ffd5e2;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.spark-one { top: 16%; right: 18%; }
+.spark-two { bottom: 22%; left: 14%; animation-delay: .7s; }
+.spark-three { top: 30%; left: 17%; animation-delay: 1.2s; }
+
+.floating-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  color: #ffc1d5;
+  font-size: 25px;
+  pointer-events: none;
+  animation: float-away 1.1s ease-out forwards;
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.answers[hidden] { display: none; }
+
+.answer-button {
+  min-width: 104px;
+  padding: 12px 25px;
+  border: 1px solid rgba(255, 218, 231, .35);
+  border-radius: 999px;
+  color: #fff;
+  font: 600 1rem Arial, sans-serif;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.answer-button:hover { transform: translateY(-3px); }
 .yes-button {
-	background-color: green;
-	color: #fff;
+  background: linear-gradient(135deg, #ff5f96, #c72e6c);
+  box-shadow: 0 8px 28px rgba(224, 54, 117, .3);
+}
+.no-button { background: rgba(255,255,255,.09); }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.09); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.06); }
+  58% { transform: scale(1); }
+}
+@keyframes loved {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  65% { transform: scale(.96); }
+  100% { transform: scale(1); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(.88); opacity: .65; }
+  50% { transform: scale(1.13); opacity: 1; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .3; transform: scale(.8) rotate(0); }
+  50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+}
+@keyframes float-away {
+  from { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(.7); }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + cos(var(--angle)) * 105px), calc(-50% + sin(var(--angle)) * 105px)) rotate(25deg) scale(1.25);
+  }
+}
+@keyframes drift {
+  from { transform: translate3d(-2%, -1%, 0); }
+  to { transform: translate3d(2%, 2%, 0); }
 }
 
-@media (max-width: 600px) {
-	.question {
-		font-size: 2rem;
-	}
-
-	button {
-		font-size: 1rem;
-	}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
